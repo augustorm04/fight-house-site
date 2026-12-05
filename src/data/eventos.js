@@ -42,6 +42,16 @@ export const eventos = [
     ],
   },
   {
+    titulo: 'Exame de Graduação de Kickboxing 2026',
+    data: '2026-12-06',
+    tipo: 'organiza',
+    local: 'Centro de Treinamento de Artes Marciais — Etapa B, Valparaíso 1',
+    modalidades: ['Kickboxing', 'Boxe'],
+    descricao: 'Domingo, 06/12, às 8h (chegue com antecedência). Graduação para as faixas amarela, laranja, verde, azul e marrom; alunos do boxe participam com avaliação física. Venha de uniforme, traga seus equipamentos e garrafinha de água e se alimente bem antes. A família pode vir assistir e torcer!',
+    instagram: 'https://www.instagram.com/reel/DgkgdMGJlp1/',
+    imagem: '/eventos/graduacao-kickboxing-2026.jpg',
+  },
+  {
     titulo: 'Graduação Avançada de Muay Thai',
     data: '2026-12-06',
     tipo: 'informativo',
