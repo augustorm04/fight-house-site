@@ -39,12 +39,14 @@ A seção **Eventos** mostra:
 Sem token configurado, o bloco automático vira um botão "Seguir no Instagram" — o site funciona normalmente.
 
 ### Ativar o feed automático
-1. A conta do Instagram precisa ser **Profissional** (Criador ou Empresa).
-2. Em [developers.facebook.com](https://developers.facebook.com) crie um app → produto **Instagram** → *API setup with Instagram login* → adicione a conta e gere um **token de acesso** (longa duração, 60 dias).
-3. Na Vercel: *Settings → Environment Variables* → `INSTAGRAM_TOKEN` = token → *Redeploy*.
-4. Renove o token antes de 60 dias:
-   `https://graph.instagram.com/refresh_access_token?grant_type=ig_refresh_token&access_token=SEU_TOKEN`
-   e atualize a variável.
+Já configurado (dez/2026) com o app **Fight House Robo** e o usuário do sistema **robo-whatsapp** do portfólio Fight House:
+1. Business Suite → Configurações → *Contas do Instagram*: @fighthousevalparaiso está no portfólio.
+2. *Usuários do sistema* → robo-whatsapp tem acesso "Conteúdo" ao Instagram.
+3. Token gerado em *Gerar token* → app Fight House Robo → expiração **Nunca** → permissão `instagram_basic`.
+4. Na Vercel: *Settings → Environment Variables* → `INSTAGRAM_TOKEN` = token → *Redeploy*.
+
+Se o token parar de funcionar (ex.: alguém clicou em "Anular tokens"), gere outro pelo passo 3 e troque na Vercel.
+Anular tokens do robo-whatsapp também derruba o token do robô do WhatsApp.
 
 Dica: use a hashtag **#fhevento** nos posts de evento para garantir que apareçam.
 

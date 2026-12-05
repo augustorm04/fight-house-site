@@ -4,15 +4,16 @@
 //  GET /api/instagram            -> posts recentes
 //  GET /api/instagram?eventos=1  -> só posts que falam de eventos
 //
-//  Requer a variável de ambiente INSTAGRAM_TOKEN (token de longa duração
-//  da "Instagram API com login do Instagram" — conta Profissional:
-//  Criador de conteúdo ou Empresa). Passo a passo no README.
+//  Requer a variável de ambiente INSTAGRAM_TOKEN: token do usuário do
+//  sistema "robo-whatsapp" (portfólio Fight House, app Fight House Robo),
+//  com a permissão instagram_basic. Gerado com expiração "Nunca".
 //
-//  O token de longa duração vale 60 dias. Renove antes de vencer (README)
-//  e atualize a variável na Vercel.
+//  Também aceita o token antigo da "API com login do Instagram" (começa
+//  com "IG"), que vale 60 dias.
 // =====================================================================
 
-const GRAPH = 'https://graph.instagram.com';
+// ID da conta @fighthousevalparaiso na API do Instagram (não é segredo).
+const IG_USER_ID = process.env.INSTAGRAM_USER_ID || '17841473896570389';
 
 // Palavras que indicam que um post é sobre evento.
 const EVENT_RE =
@@ -27,7 +28,10 @@ export default async function handler(req, res) {
 
   try {
     const fields = 'id,caption,media_type,media_url,thumbnail_url,permalink,timestamp';
-    const r = await fetch(`${GRAPH}/me/media?fields=${fields}&limit=50&access_token=${encodeURIComponent(token)}`);
+    const base = token.startsWith('IG')
+      ? 'https://graph.instagram.com/me/media'
+      : `https://graph.facebook.com/v23.0/${IG_USER_ID}/media`;
+    const r = await fetch(`${base}?fields=${fields}&limit=50&access_token=${encodeURIComponent(token)}`);
     const data = await r.json();
     if (!r.ok) throw new Error(data?.error?.message || `HTTP ${r.status}`);
 
