@@ -25,3 +25,5 @@ dist-ssr
 *.sln
 *.sw?
 fight-house-site.zip
+.vercel
+.env*
